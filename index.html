@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something I Want To Tell You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ffd6e7,#ffe0c3,#ffd6e7,#fff0f5);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.95);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.kid{
+    font-size:110px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+h1{
+    color:#ff4f87;
+    margin-bottom:15px;
+}
+
+.text{
+    font-size:20px;
+    line-height:1.8;
+    color:#444;
+    min-height:120px;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    padding:15px 28px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary{
+    background:#ff4f87;
+    color:white;
+}
+
+.primary:hover{
+    transform:scale(1.05);
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.no{
+    background:#ff5a5a;
+    color:white;
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.love-meter{
+    width:100%;
+    height:30px;
+    background:#eee;
+    border-radius:50px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff4f87,#ff9ec0);
+    transition:2s;
+}
+
+.final-heart{
+    font-size:120px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.15);
+    }
+}
+@media (max-width: 600px){
+
+    .kid{
+        font-size:80px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .text{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<div id="app"></div>
+</div>
+
+<script>
+
+const screens = [
+
+{
+emoji:"👦",
+title:"Hey Sravani ❤️",
+text:"I have a tiny secret...",
+button:"Tell Me 👀"
+},
+
+{
+emoji:"👦",
+title:"Before I tell you...",
+text:"I need to ask something 😊",
+button:"Okay ❤️"
+}
+
+];
+
+let step=0;
+const app=document.getElementById("app");
+
+function typeText(el,text,speed=35){
+
+el.innerHTML="";
+let i=0;
+
+const timer=setInterval(()=>{
+
+el.innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+clearInterval(timer);
+}
+
+},speed);
+
+}
+
+function renderIntro(){
+
+const s=screens[step];
+
+app.innerHTML=`
+<div class="kid">${s.emoji}</div>
+<h1>${s.title}</h1>
+<div class="text" id="typed"></div>
+<button class="primary" onclick="nextIntro()">
+${s.button}
+</button>
+`;
+
+typeText(
+document.getElementById("typed"),
+s.text
+);
+
+}
+
+function nextIntro(){
+
+step++;
+
+if(step<screens.length){
+
+renderIntro();
+
+}else{
+
+showQuestion();
+
+}
+
+}
+
+function showQuestion(){
+
+app.innerHTML=`
+
+<div class="kid">👦❤️</div>
+
+<h1>One Question ❤️</h1>
+
+<div class="text">
+Do you want to know
+how much I love you? ❤️
+</div>
+
+<div class="buttons">
+
+<button id="yesBtn" class="yes">
+Yes ❤️
+</button>
+
+<button id="noBtn" class="no">
+No 🙈
+</button>
+
+</div>
+
+`;
+
+setupNoButton();
+
+}
+
+const funnyNo=[
+"Are you sure? 🥺",
+"Just one click ❤️",
+"It's a nice secret 😄",
+"Come on 😇",
+"Please? 🥹",
+"You know you're curious 😏"
+];
+
+function setupNoButton(){
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+let count=0;
+
+function move(){
+
+count++;
+
+const x=Math.random()*(window.innerWidth-180);
+const y=Math.random()*(window.innerHeight-120);
+
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+noBtn.innerText=
+funnyNo[count%funnyNo.length];
+
+yesBtn.style.transform=
+`scale(${1+count*0.1})`;
+
+}
+
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("click",move);
+noBtn.addEventListener("touchstart",move);
+
+yesBtn.addEventListener("click",showFeelings);
+
+}
+
+const feelings=[
+
+"It's difficult to measure... because every day I find a new reason to love you ❤️",
+
+"I love your smile 😊",
+
+"I love your voice 🎵",
+
+"I love the way you make ordinary days feel special ✨",
+
+"When something good happens, you're the first person I want to tell ❤️",
+
+"When something bad happens, you're the person who makes it better 🥹"
+
+];
+
+let feelingIndex=0;
+
+function showFeelings(){
+
+renderFeeling();
+
+}
+
+function renderFeeling(){
+
+app.innerHTML=`
+
+<div class="kid">❤️</div>
+
+<h1>My Feelings</h1>
+
+<div class="text" id="feelingText"></div>
+
+<button class="primary" onclick="nextFeeling()">
+Continue ❤️
+</button>
+
+`;
+
+typeText(
+document.getElementById("feelingText"),
+feelings[feelingIndex]
+);
+
+}
+
+function nextFeeling(){
+
+feelingIndex++;
+
+if(feelingIndex<feelings.length){
+
+renderFeeling();
+
+}else{
+
+showFinal();
+
+}
+
+}
+
+function showFinal(){
+
+app.innerHTML=`
+
+<div class="final-heart">❤️</div>
+
+<h1>How Much?</h1>
+
+<div class="text">
+More than words can explain.
+More than distance can separate.
+More than time can change.
+And every day...
+a little more than yesterday ❤️
+</div>
+
+<div class="love-meter">
+<div class="fill" id="fill"></div>
+</div>
+
+<button class="primary" onclick="showLetter()">
+🥰 One More Thing
+</button>
+
+`;
+
+setTimeout(()=>{
+document.getElementById("fill").style.width="100%";
+},300);
+
+}
+
+function showLetter(){
+
+app.innerHTML=`
+
+<div class="final-heart">💌</div>
+<h1>For Sravani ❤️</h1>
+<div class="text">
+Hey ❤️
+We may not talk a lot yet, but with every passing day, I find myself looking forward to knowing you better.
+In just a couple of months, we'll begin a beautiful new chapter together.
+Until then, I simply want you to know that I'm genuinely happy and excited about the future we're going to build.
+The conversations we haven't had yet.
+The memories we haven't created yet.
+The little moments that will one day become our favorite stories.
+One conversation, one smile, and one memory at a time.
+❤️
+</div>
+`;
+
+for(let i=0;i<100;i++){
+
+setTimeout(createHeart,i*50);
+
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=
+Math.random()>0.5 ? "❤️" : "💖";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.fontSize=
+(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=
+(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+renderIntro();
+
+</script>
+
+</body>
+</html>
